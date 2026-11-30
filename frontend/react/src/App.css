@@ -57,7 +57,8 @@
   text-align: center;
 }
 
-.mahasiswa-form {
+.mahasiswa-form,
+.prodi-form {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -67,27 +68,39 @@
   border-radius: 8px;
 }
 
-.mahasiswa-form .field {
+.mahasiswa-form .field,
+.prodi-form .field {
   display: flex;
   flex-direction: column;
   gap: 4px;
   margin-bottom: 8px;
 }
 
-.mahasiswa-form input {
+.mahasiswa-form input,
+.prodi-form input,
+.prodi-form select {
   box-sizing: border-box;
   padding: 10px 14px;
   font-size: 15px;
   border: 1px solid #d0d0d5;
   border-radius: 6px;
+  background: #fff;
 }
 
-.mahasiswa-form .error {
+.mahasiswa-form .error,
+.prodi-form .error {
   color: #c0392b;
   font-size: 12px;
 }
 
-.mahasiswa-form button {
+.prodi-form .form-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mahasiswa-form button,
+.prodi-form button[type="submit"] {
   align-self: flex-start;
   padding: 8px 20px;
   font-size: 14px;
@@ -98,9 +111,20 @@
   cursor: pointer;
 }
 
-.mahasiswa-form button:disabled {
+.mahasiswa-form button:disabled,
+.prodi-form button[type="submit"]:disabled {
   background: #c9a3ad;
   cursor: not-allowed;
+}
+
+.prodi-form button[type="button"] {
+  padding: 8px 18px;
+  font-size: 14px;
+  border: 1px solid #d0d0d5;
+  border-radius: 6px;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
 }
 
 .login-form {

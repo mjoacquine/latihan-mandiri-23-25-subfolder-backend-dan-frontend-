@@ -19,6 +19,7 @@ function ProdiForm({ onTambah, onUpdate, editingProdi, onBatalEdit }) {
   const [touched, setTouched] = useState({});
 
   const isEditing = Boolean(editingProdi);
+  const isInvalid = Object.keys(validate(form)).length > 0;
 
   useEffect(() => {
     if (editingProdi) {
@@ -26,13 +27,11 @@ function ProdiForm({ onTambah, onUpdate, editingProdi, onBatalEdit }) {
         nama: editingProdi.nama || "",
         jenjang: editingProdi.jenjang || "S1",
       });
-      setErrors({});
-      setTouched({});
     } else {
       setForm({ nama: "", jenjang: "S1" });
-      setErrors({});
-      setTouched({});
     }
+    setErrors({});
+    setTouched({});
   }, [editingProdi]);
 
   function handleChange(e) {
@@ -43,7 +42,7 @@ function ProdiForm({ onTambah, onUpdate, editingProdi, onBatalEdit }) {
   function handleBlur(e) {
     const { name } = e.target;
     setTouched((prev) => ({ ...prev, [name]: true }));
-    setErrors(validate({ ...form }));
+    setErrors(validate(form));
   }
 
   function handleSubmit(e) {
@@ -100,15 +99,17 @@ function ProdiForm({ onTambah, onUpdate, editingProdi, onBatalEdit }) {
         )}
       </div>
 
-      <button type="submit" disabled={Object.keys(validate(form)).length > 0}>
-        {isEditing ? "Simpan" : "Tambah"}
-      </button>
-
-      {isEditing && (
-        <button type="button" onClick={onBatalEdit}>
-          Batal
+      <div className="form-actions">
+        <button type="submit" disabled={isInvalid}>
+          {isEditing ? "Simpan" : "Tambah"}
         </button>
-      )}
+
+        {isEditing && (
+          <button type="button" onClick={onBatalEdit}>
+            Batal
+          </button>
+        )}
+      </div>
     </form>
   );
 }
