@@ -7,4 +7,7 @@ const prodiController = require("../controllers/prodiController");
 router.get("/", prodiController.getAll);
 router.post("/", prodiController.create);
 
+router.post("/", verifyToken, prodiController.create);
+router.put("/:id", verifyToken, prodiController.update);
+router.delete("/:id", verifyToken, prodiController.remove);
 module.exports = router;
