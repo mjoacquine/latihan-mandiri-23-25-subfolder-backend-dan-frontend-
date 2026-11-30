@@ -9,6 +9,8 @@ function PageHeader({ judul }) {
       <nav>
         <Link to="/">Daftar Mahasiswa</Link>
         {" | "}
+        <Link to="/prodi">Program Studi</Link>
+        {" | "}
         <Link to="/tentang">Tentang</Link>
       </nav>
     </header>

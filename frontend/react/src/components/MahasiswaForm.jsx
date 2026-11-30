@@ -1,7 +1,7 @@
 // Mini Project - Pertemuan 23-24-25: Controlled form dengan validasi sisi klien (sudah lengkap dari Pertemuan 21-22)
-// onTambah kini memanggil API sungguhan lewat Axios di App.jsx.
+// onTambah dan onUpdate kini memanggil API sungguhan lewat Axios di App.jsx.
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function validate(form) {
   const errors = {};
@@ -10,10 +10,27 @@ function validate(form) {
   return errors;
 }
 
-function MahasiswaForm({ onTambah }) {
+function MahasiswaForm({ onTambah, onUpdate, editingMahasiswa, onBatalEdit }) {
   const [form, setForm] = useState({ nama: "", nim: "" });
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
+
+  const isEditing = Boolean(editingMahasiswa);
+
+  useEffect(() => {
+    if (editingMahasiswa) {
+      setForm({
+        nama: editingMahasiswa.nama || "",
+        nim: editingMahasiswa.nim || "",
+      });
+      setErrors({});
+      setTouched({});
+    } else {
+      setForm({ nama: "", nim: "" });
+      setErrors({});
+      setTouched({});
+    }
+  }, [editingMahasiswa]);
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -33,7 +50,12 @@ function MahasiswaForm({ onTambah }) {
     setTouched({ nama: true, nim: true });
     if (Object.keys(validationErrors).length > 0) return;
 
-    onTambah({ ...form });
+    if (isEditing) {
+      onUpdate(editingMahasiswa._id, { ...form });
+    } else {
+      onTambah({ ...form });
+    }
+
     setForm({ nama: "", nim: "" });
     setTouched({});
     setErrors({});
@@ -64,8 +86,14 @@ function MahasiswaForm({ onTambah }) {
       </div>
 
       <button type="submit" disabled={Object.keys(validate(form)).length > 0}>
-        Tambah
+        {isEditing ? "Simpan" : "Tambah"}
       </button>
+
+      {isEditing && (
+        <button type="button" onClick={onBatalEdit}>
+          Batal
+        </button>
+      )}
     </form>
   );
 }
