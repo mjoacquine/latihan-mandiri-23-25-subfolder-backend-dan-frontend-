@@ -1,0 +1,26 @@
+// Mini Project - Pertemuan 13-14: Middleware Verifikasi Token
+// TODO 2: lengkapi middleware di bawah ini.
+
+const jwt = require("jsonwebtoken");
+
+function verifyToken(req, res, next) {
+  const header = req.headers.authorization;
+  if (!header) {
+    throw { status: 401, message: "Token tidak ditemukan" };
+  }
+
+  const parts = header.split(" ");
+  const token = parts.length === 2 && parts[0] === "Bearer" ? parts[1] : null;
+  if (!token) {
+    throw { status: 401, message: "Token tidak ditemukan" };
+  }
+
+  try {
+    req.user = jwt.verify(token, process.env.JWT_SECRET);
+    next();
+  } catch (err) {
+    throw { status: 401, message: "Token tidak valid/kedaluwarsa" };
+  }
+}
+
+module.exports = verifyToken;
